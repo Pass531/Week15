@@ -74,6 +74,12 @@ h1 { margin: 0; font-size: 80px; line-height: 1.05; font-weight: 700; letter-spa
   transition: opacity 0.18s ease, transform 0.25s ease;
 }
 
+/* Foto nähtav ala sõltub pildi proportsioonidest. */
+.photo[src$="mehaanik1.jpg"] { object-position: 53% 14%; }
+.photo[src$="mehaanik2.jpg"] { object-position: 43% 30%; }
+.photo[src$="mehaanik3.jpg"] { object-position: 60% 36%; }
+.photo[src$="mehaanik4.jpg"] { object-position: 25% 35%; }
+
 .photo.is-fading {
   opacity: 0;
 }

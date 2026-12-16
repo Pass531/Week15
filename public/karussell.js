@@ -1,11 +1,11 @@
 const pildid = [
   {
     src: "/images/mehaanik1.jpg",
-    alt: "Automehaanik mootori juures"
+    alt: "Kaupo Kapp töökojas"
   },
   {
     src: "/images/mehaanik2.jpg",
-    alt: "Automehaanik kapoti all autot kontrollimas"
+    alt: "Nokamütsiga mehaanik auto keret kontrollimas"
   },
   {
     src: "/images/mehaanik3.jpg",
@@ -13,7 +13,7 @@ const pildid = [
   },
   {
     src: "/images/mehaanik4.jpg",
-    alt: "Automehaanik töökojas detailidega töötamas"
+    alt: "Prillidega mehaanik töökojas seadme kallal"
   }
 ];
 
