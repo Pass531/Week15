@@ -1,0 +1,41 @@
+{
+  "nimi": "Kaupo",
+  "perekonnanimi": "Kapp",
+  "vanus": 24,
+  "amet": "Automehaanik",
+  "tutvustus": "Hooldan ja remondin sõiduautosid. Kui klient kirjeldab vöörast heli või armatuurlaual süttinud märgutuld, selgitan välja põhjuse ja räägin remondi käigu läbi.",
+  "pilt": {
+    "src": "images/mehaanik1.jpg",
+    "alt": "Kaupo Kapp töökojas"
+  },
+  "tookogemus": [
+    {
+      "amet": "Automehaanik",
+      "koht": "Näidistöökoja autoteenindus",
+      "periood": "2023–praegu",
+      "kirjeldus": "Teen korralist hooldust ning remondin pidureid ja veermikku. Panen töökaardile kirja leitud rikked ja vahetatud osad."
+    }
+  ],
+  "haridus": [
+    {
+      "eriala": "Sõiduautotehniku eriala",
+      "kool": "Näidiskutseõppekeskus",
+      "periood": "2020–2023",
+      "kirjeldus": "Lõputööna diagnoosisin ja parandasin auto käivitusrikke."
+    }
+  ],
+  "oskused": {
+    "tehnilised": [
+      "Rikkekoodide lugemine",
+      "Elektriskeemide kasutamine"
+    ],
+    "keeled": [
+      "Eesti keel – emakeel",
+      "Inglise keel – B2"
+    ]
+  },
+  "kontakt": {
+    "email": "kaupo.kapp@gmail.com",
+    "asukoht": "Tallinn, Eesti"
+  }
+}

@@ -1,0 +1,159 @@
+:root {
+  --paper: #fbfaf7;
+  --ink: #1b3345;
+  --blue: #25648c;
+  --line: #d3dde3;
+  --footer: #1f3547;
+  --button: #3b5a70;
+  --page: 1120px; /* sisu maksimaalne laius töölaual */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.cv { min-height: 100vh; display: flex; flex-direction: column; }
+.content { flex: 1; }
+
+/* Sisu hoitakse keskel, taust ja jalus on täislaiusega */
+.content,
+.contact {
+  padding-inline: max(40px, calc((100% - var(--page)) / 2));
+}
+.content { padding-top: 32px; padding-bottom: 40px; }
+
+.brand {
+  margin: 0;
+  padding: 0 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 40px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-text { max-width: 560px; }
+h1 { margin: 0; font-size: 80px; line-height: 1.05; font-weight: 700; letter-spacing: -0.025em; }
+.role { margin: 8px 0 28px; font-size: 28px; color: var(--blue); }
+.intro { margin: 0; font-size: 18px; line-height: 1.65; }
+
+.carousel-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.carousel-btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.photo {
+  display: block;
+  width: 300px;
+  height: 284px;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.18s ease, transform 0.25s ease;
+}
+
+.photo.is-fading {
+  opacity: 0;
+}
+
+/* Sektsioonid */
+.row {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  padding: 36px 0 40px;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 0; }
+h2 { margin: 0; font-size: 28px; font-weight: 700; color: var(--blue); }
+h3 { margin: 0 0 8px; font-size: 21px; font-weight: 700; }
+.row-body p { margin: 0 0 12px; font-size: 17px; max-width: 640px; }
+.row-body .meta { font-size: 15px; margin-bottom: 14px; }
+.skills { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.skills h3 { font-size: 17px; }
+.skills p { margin: 0; font-size: 16px; line-height: 1.8; }
+
+/* Jalus */
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 36px;
+  padding-bottom: 36px;
+  background: var(--footer);
+  color: #fff;
+}
+.contact h2 { color: #fff; font-size: 28px; flex: 0 0 300px; }
+.mail {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 14px 20px;
+  border-radius: 10px;
+  background: var(--button);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.mail:hover, .mail:focus-visible { background: #4a6c85; }
+.place { margin: 0; font-size: 16px; }
+
+/* Väiksem sülearvuti / tahvel */
+@media (max-width: 900px) {
+  h1 { font-size: 60px; }
+  .photo { width: 220px; height: 208px; }
+  .row { grid-template-columns: 200px 1fr; gap: 24px; }
+  .contact h2 { flex-basis: 200px; }
+}
+
+/* Mobiil */
+@media (max-width: 480px) {
+  .content { padding: 20px 20px 8px; }
+  .brand { font-size: 14px; padding-bottom: 8px; }
+
+  .hero { flex-direction: column-reverse; gap: 16px; padding: 18px 0 22px; }
+  .carousel-btn { width: 100%; }
+  .photo { width: 100%; height: 220px; }
+  h1 { font-size: 38px; }
+  .role { font-size: 20px; margin: 4px 0 16px; }
+  .intro { font-size: 14px; }
+  .hero-text { max-width: none; }
+
+  .row { grid-template-columns: 1fr; gap: 8px; padding: 18px 0 20px; }
+  h2, .contact h2 { font-size: 20px; }
+  h3 { font-size: 16px; }
+  .row-body p { font-size: 14px; }
+  .row-body .meta { font-size: 13px; }
+  .skills { gap: 16px; }
+  .skills h3 { font-size: 14px; }
+  .skills p { font-size: 13px; line-height: 1.6; }
+
+  .contact { flex-direction: column; align-items: flex-start; padding: 20px; gap: 14px; }
+  .contact h2 { flex-basis: auto; }
+  .mail { width: 100%; justify-content: space-between; gap: 28px; padding: 11px 14px; font-size: 13px; }
+  .place { font-size: 13px; }
+}

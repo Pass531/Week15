@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= cv.nimi %> <%= cv.perekonnanimi %> / CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="cv">
+    <main class="content">
+      <p class="brand"><%= cv.nimi %> <%= cv.perekonnanimi %> / CV</p>
+
+      <header class="hero">
+        <div class="hero-text">
+          <h1><%= cv.nimi %> <%= cv.perekonnanimi %></h1>
+          <p class="role"><%= cv.amet %> · <%= cv.vanus %> a</p>
+          <p class="intro"><%= cv.tutvustus %></p>
+        </div>
+        <button type="button" class="carousel-btn" id="pildiKarussell" aria-label="Vaheta pilti">
+          <img class="photo" id="karussellPilt" src="/<%= cv.pilt.src %>" alt="<%= cv.pilt.alt %>">
+        </button>
+      </header>
+
+      <section class="row">
+        <h2>Töökogemus</h2>
+        <div class="row-body">
+          <% cv.tookogemus.forEach(too => { %>
+            <h3><%= too.amet %></h3>
+            <p class="meta"><%= too.koht %> · <%= too.periood %></p>
+            <p><%= too.kirjeldus %></p>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Haridus</h2>
+        <div class="row-body">
+          <% cv.haridus.forEach(kool => { %>
+            <h3><%= kool.eriala %></h3>
+            <p class="meta"><%= kool.kool %> · <%= kool.periood %></p>
+            <p><%= kool.kirjeldus %></p>
+          <% }) %>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Oskused</h2>
+        <div class="row-body skills">
+          <div>
+            <h3>Tehnilised oskused</h3>
+            <p><%- cv.oskused.tehnilised.join("<br>") %></p>
+          </div>
+          <div>
+            <h3>Keeled</h3>
+            <p><%- cv.oskused.keeled.join("<br>") %></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="contact">
+      <h2>Kontakt</h2>
+      <a class="mail" href="mailto:<%= cv.kontakt.email %>">
+        <span><%= cv.kontakt.email %></span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6"/></svg>
+      </a>
+      <p class="place"><%= cv.kontakt.asukoht %></p>
+    </footer>
+  </div>
+
+  <script src="/karussell.js"></script>
+</body>
+</html>
